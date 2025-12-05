@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paul Willis — L'école et ses rebelles — Fiche + Flashcards</title>
+<meta name="description" content="Ethnographie de la culture anti-école — Paul Willis, L'école et ses rebelles (1977)" />
+<style>
+  :root{
+    --bg:#0b1020;
+    --surface:#0f172a;
+    --panel:#111b33;
+    --text:#e6eaf2;
+    --muted:#a3adc2;
+    --link:#7aa2ff;
+    --accent:#f472b6;
+    --accent-2:#a78bfa;
+    --warn:#fbbf24;
+    --ok:#34d399;
+    --danger:#fb7185;
+    --chip:#17233e;
+    --border:#1d2a44;
+    --shadow: 0 10px 28px rgba(0,0,0,.35);
+    --radius:16px; --r-sm:12px;
+  }
+  [data-theme="light"]{
+    --bg:#f7fafc;
+    --surface:#ffffff;
+    --panel:#ffffff;
+    --text:#0f172a;
+    --muted:#475569;
+    --link:#2563eb;
+    --accent:#db2777;
+    --accent-2:#7c3aed;
+    --warn:#f59e0b;
+    --ok:#22c55e;
+    --danger:#f43f5e;
+    --chip:#e2e8f0;
+    --border:#e5e7eb;
+    --shadow: 0 10px 28px rgba(15, 23, 42, .08);
+  }
+
+  *{box-sizing:border-box}
+  html,body{margin:0; background:var(--bg); color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;}
+  a{color:var(--link); text-decoration:none}
+  .container{max-width:1180px; margin:28px auto 100px; padding:0 18px}
+
+  header.hero{
+    background:linear-gradient(140deg, rgba(244,114,182,.15), rgba(167,139,250,.1));
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:var(--shadow);
+  }
+
+  .callout.danger {
+    border-left-color: var(--danger);
+    background: linear-gradient(90deg, rgba(251, 113, 133, 0.14), transparent);
+  }
+
+  .hero h1{margin:0 0 6px; font-size: clamp(18px, 3.5vw, 28px)}
+  .hero .sub{margin:0; color:var(--muted); font-size:14px; line-height:1.5}
+  .toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .btn{
+    appearance:none; border:1px solid var(--border); background:var(--surface);
+    color:var(--text); padding:10px 14px; border-radius:12px; cursor:pointer;
+    font-weight:700; box-shadow:var(--shadow); transition:.18s transform;
+    user-select:none;
+  }
+  .btn:hover{transform: translateY(-1px)}
+  .btn:active{transform: translateY(0)}
+  .btn.primary{background:var(--link); color:#fff; border-color:transparent}
+  .btn.success{background:var(--ok); color:#00140a; border-color:transparent}
+  .btn.warn{background:var(--warn); color:#1b1200; border-color:transparent}
+  .btn.danger-btn{background:var(--danger); color:#fff; border-color:transparent}
+  .btn.ghost{background:transparent}
+
+  .grid{display:grid; grid-template-columns: 1fr; gap:22px; margin-top:22px}
+  @media (min-width: 1000px){ .grid{ grid-template-columns: 440px 1fr } }
+
+  .fc-panel{
+    background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:16px; position:sticky; top:14px; align-self:start;
+  }
+  .fc-header{display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:10px; flex-wrap:wrap;}
+  .fc-title{margin:0; font-size:20px}
+  .meta{color:var(--muted); font-size:13px; margin-bottom:8px;}
+  .progress{
+    height:10px; border-radius:999px; background:rgba(244,114,182,.18); overflow:hidden; border:1px solid var(--border)
+  }
+  .progress > i{display:block; height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); transition:.25s width}
+  .score{display:flex; gap:8px; align-items:center; margin:10px 0 6px; flex-wrap:wrap;}
+  .score .pill{background:var(--chip); color:var(--muted); border:1px solid var(--border);
+    border-radius:999px; padding:6px 12px; font-weight:700; font-size:12px}
+  .score .pill.good{background:rgba(52,211,153,.2); color:var(--ok); border-color:var(--ok)}
+  .score .pill.bad{background:rgba(251,113,133,.2); color:var(--danger); border-color:var(--danger)}
+  .fc-controls{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0 12px}
+  
+  .fc-cardwrap{margin-top:12px; min-height: 260px;}
+  
+  .flashcard{
+    position: relative; width: 100%; min-height: 260px; cursor: pointer;
+    border-radius: 16px; border: 2px solid var(--border);
+    background: linear-gradient(135deg, rgba(244,114,182,.08), rgba(167,139,250,.08));
+    box-shadow: var(--shadow); overflow: hidden;
+  }
+  
+  .fc-face{
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 24px;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center; transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  
+  .fc-front{background: linear-gradient(135deg, rgba(244,114,182,.1), rgba(167,139,250,.05)); opacity: 1; visibility: visible;}
+  .fc-back{background: linear-gradient(135deg, rgba(167,139,250,.1), rgba(244,114,182,.05)); opacity: 0; visibility: hidden;}
+  .flashcard.flipped .fc-front{opacity: 0; visibility: hidden;}
+  .flashcard.flipped .fc-back{opacity: 1; visibility: visible;}
+  
+  .fc-label{font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--accent); margin-bottom: 12px; padding: 4px 12px; background: rgba(244,114,182,.15); border-radius: 20px;}
+  .fc-back .fc-label{color: var(--accent-2); background: rgba(167,139,250,.15);}
+  .fc-q{font-weight: 700; font-size: 17px; line-height: 1.5; color: var(--text); max-width: 100%;}
+  .fc-a{font-size: 15px; color: var(--text); line-height: 1.6; white-space: pre-line; max-width: 100%; overflow-y: auto; max-height: 180px;}
+  .fc-hint{color: var(--muted); font-size: 12px; margin-top: 16px; padding: 6px 12px; background: rgba(163,173,194,.1); border-radius: 8px;}
+  .fc-result-btns{display: flex; gap: 12px; margin-top: 16px; justify-content: center;}
+  .fc-result-btns .btn{flex: 1; padding: 14px 20px; font-size: 15px;}
+  
+  .btn.icon{display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:14px;}
+  .caps{font-variant: all-small-caps; letter-spacing:.4px}
+  .key{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--chip);
+    border: 1px solid var(--border); border-radius: 6px; padding: 2px 8px; font-size: 11px; color: var(--muted);}
+
+  .card{background:var(--panel); border:1px solid var(--border); border-radius:var(--radius);
+    padding:22px; box-shadow:var(--shadow); position:relative;}
+  .card h2{margin-top:0; font-size: clamp(18px, 3vw, 26px)}
+  .card h3{color:var(--accent); margin-top: 1.5rem}
+  .card h4{color:var(--accent-2); margin-top: 1.2rem; margin-bottom: 0.5rem}
+  .copybar{position:absolute; top:12px; right:12px; display:flex; gap:8px}
+  .callout{border-left:6px solid var(--accent); background:linear-gradient(90deg, rgba(244,114,182,.14), transparent);
+    padding:12px 14px; border-radius: var(--r-sm); margin:12px 0}
+  .callout.ex{border-left-color:var(--accent-2); background:linear-gradient(90deg, rgba(167,139,250,.14), transparent)}
+  .callout.points{border-left-color:#60a5fa; background:linear-gradient(90deg, rgba(96,165,250,.14), transparent)}
+  .callout.warn-box{border-left-color:var(--warn); background:linear-gradient(90deg, rgba(251,191,36,.14), transparent)}
+  mark{background:linear-gradient(180deg, rgba(250,204,21,.36), rgba(250,204,21,.18)); border-radius:4px; padding:0 .2em}
+  ul{margin-top:6px}
+  .toc{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+  .toc a{padding:8px 10px; border:1px solid var(--border); border-radius:12px; background:var(--surface); color:var(--link); font-weight:700; font-size:12px;}
+  .muted{color:var(--muted)}
+  blockquote{border-left:3px solid var(--accent-2); margin:12px 0; padding:8px 14px; background:rgba(167,139,250,.05); border-radius:0 8px 8px 0; font-style:italic;}
+  
+  table.data{width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;}
+  table.data th, table.data td{padding:8px 6px; border:1px solid var(--border); text-align:left;}
+  table.data th{background:var(--chip); font-weight:700;}
+  table.data tr:nth-child(even){background:rgba(122,162,255,.03);}
+
+  @media print{
+    .fc-panel, .toolbar, .copybar, .toc{display:none !important}
+    .grid{grid-template-columns: 1fr}
+    body{background:#fff; color:#000}
+    .card{break-inside: avoid; border-color:#ddd; box-shadow:none}
+  }
+</style>
+</head>
+<body data-theme="dark">
+<div class="container">
+  <header class="hero">
+    <h1>🎓 PAUL WILLIS — L'école et ses rebelles</h1>
+    <p class="sub">Ethnographie de la culture anti-école<br>
+    Paul Willis | <em>Learning to Labour: How Working Class Kids Get Working Class Jobs</em> (1977)</p>
+    <div class="toolbar">
+      <button class="btn" id="toggleTheme">🌗 Mode clair/sombre</button>
+      <button class="btn warn" id="btnPrint">🖨️ Imprimer / PDF</button>
+      <button class="btn ghost" id="btnScrollFC">🃏 Aller aux flashcards</button>
+    </div>
+  </header>
+
+  <div class="grid" id="grid">
+    <!-- ============ FLASHCARDS ============ -->
+    <aside class="fc-panel" id="flashcards">
+      <div class="fc-header">
+        <h2 class="fc-title">Flashcards <span class="caps" style="color:var(--muted)">Willis</span></h2>
+      </div>
+      <p class="meta"><span class="key">Espace</span> retourner · <span class="key">←</span> <span class="key">→</span> naviguer · <span class="key">G</span> su · <span class="key">B</span> pas su</p>
+
+      <div class="score">
+        <span class="pill">Carte <b id="fcIndex">1</b> / <b id="fcTotal">-</b></span>
+        <span class="pill good">✅ <b id="fcGood">0</b></span>
+        <span class="pill bad">❌ <b id="fcBad">0</b></span>
+      </div>
+      <div class="progress"><i id="fcBar"></i></div>
+
+      <div class="fc-controls">
+        <button class="btn icon" id="btnPrev">⬅️ Préc.</button>
+        <button class="btn icon primary" id="btnFlip">🔄 Retourner</button>
+        <button class="btn icon" id="btnNext">Suiv. ➡️</button>
+      </div>
+      <div class="fc-controls">
+        <button class="btn icon" id="btnShuffle">🎲 Mélanger</button>
+        <button class="btn icon" id="btnReset">🔁 Reset</button>
+        <button class="btn icon" id="btnSpeak">🔊 Écouter</button>
+      </div>
+
+      <div class="fc-cardwrap">
+        <div class="flashcard" id="flashcard">
+          <div class="fc-face fc-front">
+            <div class="fc-label">❓ Question</div>
+            <div class="fc-q" id="fcQuestion">Chargement...</div>
+            <div class="fc-hint">Cliquez ou <span class="key">Espace</span></div>
+          </div>
+          <div class="fc-face fc-back">
+            <div class="fc-label">✅ Réponse</div>
+            <div class="fc-a" id="fcAnswer">Chargement...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-result-btns">
+        <button class="btn icon success" id="btnKnew">✅ J'ai su</button>
+        <button class="btn icon danger-btn" id="btnDidntKnow">❌ Je n'ai pas su</button>
+      </div>
+    </aside>
+
+    <!-- ============ FICHE DE COURS ============ -->
+    <main>
+      <div class="card">
+        <h2>📚 Sommaire</h2>
+        <div class="toc">
+          <a href="#intro">Introduction</a>
+          <a href="#opposition">1. Opposition à l'autorité</a>
+          <a href="#groupe">2. Le groupe informel</a>
+          <a href="#glander">3. Glander, arnaquer, sécher</a>
+          <a href="#rigoler">4. La « rigolade »</a>
+        </div>
+      </div>
+
+      <!-- INTRODUCTION -->
+      <section class="card" id="intro">
+        <div class="copybar"><button class="btn ghost" data-copy="#intro">📋 Copier</button></div>
+        <h2>Introduction — Éléments d'une culture anti-école</h2>
+        
+        <div class="callout danger">
+          <p><strong>Contexte de l'étude :</strong></p>
+          <p>Paul Willis a mené une ethnographie auprès d'un groupe de jeunes garçons de la classe ouvrière dans une école anglaise (Hammertown Boys) à la fin des années 1970.</p>
+          <p>Il analyse la formation d'une <mark>culture anti-école</mark> chez ces jeunes qu'il appelle <strong>« les gars » (the lads)</strong>.</p>
+        </div>
+
+        <h3>Méthodologie</h3>
+
+        <div class="callout points">
+          <p><strong>Approche ethnographique :</strong></p>
+          <ul>
+            <li><strong>Observations participantes</strong> dans l'école</li>
+            <li><strong>Entretiens individuels</strong> et discussions de groupe</li>
+            <li><strong>Suivi longitudinal</strong> : de l'école au monde du travail</li>
+            <li><strong>Transcriptions détaillées</strong> préservant le langage des enquêtés</li>
+          </ul>
+        </div>
+
+        <h3>Les deux groupes principaux</h3>
+
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Groupe</th>
+              <th>Surnom</th>
+              <th>Attitude envers l'école</th>
+              <th>Caractéristiques</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>« Les gars »</strong></td>
+              <td>« The lads »</td>
+              <td>Opposition active</td>
+              <td>• Culture anti-école développée<br>• Valorisation de l'autonomie<br>• Rejet du conformisme</td>
+            </tr>
+            <tr>
+              <td><strong>Les conformistes</strong></td>
+              <td>« Ear'oles » (fayots/lobes)</td>
+              <td>Investissement dans l'école</td>
+              <td>• Respect de l'autorité<br>• Défense du concept d'enseignants<br>• Passivité (« trou d'oreille »)</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="callout warn-box">
+          <p><strong>Origine du terme « ear'ole » :</strong></p>
+          <p>Le terme « ear'ole » (trou d'oreille) suggère la <mark>passivité et l'absurdité</mark> des conformistes selon « les gars ».</p>
+          <p>L'oreille = organe des moins expressifs du corps, toujours en réception rigide, jamais animé par son propre feu.</p>
+        </div>
+      </section>
+
+      <!-- OPPOSITION À L'AUTORITÉ -->
+      <section class="card" id="opposition">
+        <div class="copybar"><button class="btn ghost" data-copy="#opposition">📋 Copier</button></div>
+        <h2>1. Opposition à l'autorité et rejet du conformisme</h2>
+        
+        <h3>L'opposition enracinée à l'« autorité »</h3>
+
+        <div class="callout danger">
+          <p><strong>Dimension fondamentale :</strong></p>
+          <p>L'opposition <mark>enracinée, générale et personnalisée</mark> à l'« autorité » est la dimension la plus évidente de la culture anti-école.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Paroles de Joey :</strong></p>
+          <blockquote>
+            « Ils peuvent nous punir. Ils sont plus grands que nous, ils représentent un établissement plus grand que nous [...] on essaye de prendre notre revanche. C'est, euh, ne pas apprécier l'autorité, je crois. »
+          </blockquote>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Paroles d'Eddie :</strong></p>
+          <blockquote>
+            « Les profs, ils se donnent des grands airs pasqu'ils sont profs, mais ils sont personne en réalité, juste des gens ordinaires, pas vrai ? »
+          </blockquote>
+        </div>
+
+        <h3>Inversion des valeurs</h3>
+
+        <div class="callout points">
+          <p><strong>Les valeurs défendues par l'autorité sont inversées :</strong></p>
+          <ul>
+            <li><strong>Zèle, égards, respect</strong> → perçus négativement</li>
+            <li><strong>Politesse</strong> → signe de soumission</li>
+            <li><strong>Obéissance</strong> → preuve qu'on est un « crétin soumis »</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Réaction de Joey à une réprimande :</strong></p>
+          <blockquote>
+            « Ils [mes futurs enfants] le seraient pas. Y seront francs. Y seraient pas des putain de crétins soumis. Y diraient ce qu'ils pensent, des gens plutôt droits dans leurs bottes. »
+          </blockquote>
+        </div>
+
+        <h3>Expression par le style</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Un style d'opposition :</strong></p>
+          <p>L'opposition s'exprime surtout par un <mark>style</mark> vécu sous forme d'innombrables petites actions :</p>
+          <ul>
+            <li>Spécifiques à l'institution scolaire</li>
+            <li>Instantanément reconnues par les enseignants</li>
+            <li>Partie presque rituelle de la vie quotidienne</li>
+          </ul>
+        </div>
+
+        <h4>Manifestations concrètes du style d'opposition</h4>
+
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Contexte</th>
+              <th>Comportements observés</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Entrée en classe</strong></td>
+              <td>• Clins d'œil de conspirateurs<br>• Mouvement bouillonnant<br>• Excuses toutes prêtes<br>• Déplacements « par hasard » vers les copains</td>
+            </tr>
+            <tr>
+              <td><strong>En classe</strong></td>
+              <td>• Grincements de chaises<br>• Chuchotements de désapprobation<br>• Gigotages permanents<br>• Regard vide vers le mur/fenêtre<br>• BD et photos de nus sous les pupitres</td>
+            </tr>
+            <tr>
+              <td><strong>Pendant le cours</strong></td>
+              <td>• Dialogue mimé et imaginaire<br>• Fous rires aux sous-entendus sexuels<br>• Doigts en V dans le dos du prof<br>• Regard dirigé partout sauf vers l'enseignant</td>
+            </tr>
+            <tr>
+              <td><strong>Dans les couloirs</strong></td>
+              <td>• Traîner le pas<br>• « Salut » trop amical<br>• Silence soudain suspect<br>• Rire ironique ou insensé<br>• Se tenir contre le mur « en attendant Spanksy »</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <h3>Supériorité ressentie sur les « fayots »</h3>
+
+        <div class="callout points">
+          <p><strong>« Les gars » se sentent supérieurs aux « fayots » :</strong></p>
+          <p>Instrument principal : <mark>l'amusement, l'indépendance et l'excitation</mark> — « rigoler ».</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Discussion de groupe :</strong></p>
+          <blockquote>
+            « Ils s'amusent pas, non ? [...] Genre ce sont des cons, un gamin il a sur son carnet de classe, maintenant, il a cinq A et un B. »<br><br>
+            <strong>Spanksy :</strong> « Vous comprenez, qu'est-ce qu'ils auront comme souvenirs de leur vie scolaire ? Qu'est-ce qu'ils auront à se rappeler ? Assis en classe, à se faire chier les couilles [...] tandis que nous, on… Vous avez qu'à voir les trucs qu'on se rappelle, se battre contre les Pakis, se battre avec les JA. Certains des trucs qu'on a faits aux profs, on se marrera bien quand on s'en souviendra. »
+          </blockquote>
+        </div>
+
+        <h3>Supériorité dans le domaine sexuel</h3>
+
+        <div class="callout danger">
+          <p><strong>Domaine clé de supériorité :</strong></p>
+          <p>C'est dans le domaine <mark>sexuel</mark> que « les gars » ressentent particulièrement leur supériorité sur les « fayots ».</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Joey (entretien individuel) :</strong></p>
+          <blockquote>
+            « Nous [les gars] on a tous été avec des femmes et tout ça [...]. On a compté ça l'autre jour, combien de gamins ont en fait été avec des femmes, combien de gamins on connaît qu'ont vraiment baisé, et je crois bien que ça va à peine, je crois qu'on a été jusqu'à vingt-quatre [...] en seconde, pour cent gamins, ça fait un quart. »<br><br>
+            « Regardez Tom Bradley [...]. Eh bien... nous on a eu droit à tous les plaisirs de la vie et à tous ses déplaisirs, on a bu, on s'est battu, on a connu la frustration, la baise, la putain de haine, l'amour et toute cette blague, pourtant lui il a rien connu de tout ça. [...] Il y aura droit plus tard. »
+          </blockquote>
+        </div>
+
+        <h3>Réaction des conformistes</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Attitude des « fayots » :</strong></p>
+          <ul>
+            <li><strong>Peur</strong> de se laisser prendre dans le même filet disciplinaire</li>
+            <li><strong>Frustration</strong> : « les gars » sont un obstacle au flux régulier de l'éducation</li>
+            <li><strong>Demande d'autorité renforcée</strong> : « Ils devraient être bien plus stricts »</li>
+            <li>Souhait que le personnel se charge des transgressions</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Conformiste (discussion de groupe) :</strong></p>
+          <blockquote>
+            « Faudrait qu'y soient genre punis, pour qu'y deviennent pas aussi insolents [...]. Quelquefois, j'aimerais qu'ils prennent leurs affaires et qu'ils se barrent. »
+          </blockquote>
+        </div>
+
+        <h3>Les trois objets symboliques de consommation</h3>
+
+        <div class="callout points">
+          <p><strong>Trois objets centraux saisis par « les gars » :</strong></p>
+          <ol>
+            <li><strong>Vêtements</strong></li>
+            <li><strong>Cigarettes</strong></li>
+            <li><strong>Alcool</strong></li>
+          </ol>
+          <p>→ Produits du capitalisme détournés pour leurs propres objectifs de résistance.</p>
+        </div>
+
+        <h4>1. Les vêtements</h4>
+
+        <div class="callout">
+          <p><strong>Importance des vêtements :</strong></p>
+          <ul>
+            <li>Élément le plus <strong>visible, personnalisé et immédiatement compris</strong></li>
+            <li>Premier signe du passage dans le groupe des « gars »</li>
+            <li>Transformation rapide des vêtements et de la coiffure</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Style actuel des « gars » :</strong></p>
+          <ul>
+            <li>Cheveux assez longs et bien coiffés</li>
+            <li>Chaussures à semelles épaisses</li>
+            <li>Chemise à col large replié sur veste cintrée ou gilet en jean</li>
+            <li>Pantalon à pattes d'éléphant obligatoire</li>
+            <li><strong>Certainement PAS l'uniforme de l'école</strong></li>
+            <li>Rarement une cravate</li>
+            <li>Couleurs calculées pour donner maximum de distinction</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Rôle de la culture commerciale jeune :</strong></p>
+          <p>Elle fournit une <mark>lexicographie de style avec des codes déjà connotés</mark> qui peut être adaptée par « les gars » pour exprimer leurs propres codes locaux.</p>
+          <p>Bien que d'origine commerciale, la manière dont le style est saisi possède une <strong>authenticité et une expressivité personnelle directe</strong>.</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Terrain de lutte :</strong></p>
+          <p>Le conflit entre personnel et élèves tourne aujourd'hui surtout autour de l'<mark>habillement</mark>.</p>
+          <p>Pour une personne extérieure, cela peut paraître idiot. Le personnel et les enfants impliqués savent que c'est là un terrain privilégié de la <strong>lutte contre l'autorité</strong>.</p>
+          <p>→ Question sur la <strong>légitimité de l'école en tant qu'institution</strong>.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Double articulation :</strong></p>
+          <p>Le style vestimentaire permet simultanément de :</p>
+          <ol>
+            <li>Faire un « doigt d'honneur » à l'école</li>
+            <li>Se différencier des « fayots »</li>
+            <li>Se rendre plus séduisants pour le sexe opposé</li>
+          </ol>
+          <p>→ Cette double articulation est <mark>caractéristique de la culture anti-école</mark>.</p>
+        </div>
+
+        <h4>2. Le tabac</h4>
+
+        <div class="callout">
+          <p><strong>Importance du tabac :</strong></p>
+          <ul>
+            <li>Principale cause apparente des disputes après l'habillement</li>
+            <li>Caractéristique qui distingue « les gars » des « fayots »</li>
+            <li>La plupart des « gars » fument ET sont <strong>vus</strong> en train de fumer</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>La quintessence :</strong></p>
+          <p>« La cigarette devant le portail. »</p>
+          <p>Grande partie du temps passée à planifier quand ils vont pouvoir fumer et « se tirer » de classe pour « une clope en douce ».</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Lié au mensonge :</strong></p>
+          <p>Le tabac est particulièrement problématique quand il est lié à un autre grand défi : <mark>le mensonge</mark>.</p>
+          <blockquote>
+            <strong>Spanksy :</strong> « Et on est rentrés, j'ai dit : "On fumait pas" [...] et il est devenu dingue. [...] Il a piqué une crise, il a dit : "Me traiter de menteur." On a dit qu'on fumait pas, on a essayé de tenir, mais Simmondsy a piqué une crise. »
+          </blockquote>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Punition automatique :</strong></p>
+          <p>La direction punit automatiquement toute infraction aux règles sur le tabac.</p>
+          <blockquote>
+            <strong>Spanksy :</strong> « Eh bien, il avait pas le choix, le principal adjoint [...]. Mais j'étais devant l'entrée principale, en train de fumer, et Bert arrive juste derrière moi, je me retourne, j'étais pincé, et je suis allé droit chez lui et j'ai eu droit à la baguette. »
+          </blockquote>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Repérage des « sympathisants » :</strong></p>
+          <p>Façon révélatrice de repérer qui est bien disposé envers eux : <strong>voir quels enseignants ne réagissent pas</strong> devant une cigarette allumée (généralement les plus jeunes).</p>
+          <blockquote>
+            <strong>Fuzz :</strong> « Je veux dire, Archy, y me voit fumer presque tous les matins [...]. Il a jamais rien dit. »
+          </blockquote>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Valorisation par association :</strong></p>
+          <p>La cigarette est valorisée par son association avec des <mark>valeurs et pratiques adultes</mark>.</p>
+          <p>Le monde adulte, particulièrement le <strong>monde adulte masculin et ouvrier</strong>, devient source pour la résistance et l'exclusion.</p>
+        </div>
+
+        <h4>3. L'alcool</h4>
+
+        <div class="callout">
+          <p><strong>Signal le plus décisif :</strong></p>
+          <p>Boire est le signal le plus décisif pour faire comprendre au personnel et aux « fayots » que l'individu :</p>
+          <ul>
+            <li>Est séparé de l'école</li>
+            <li>Existe dans un mode d'être social <strong>alternatif, supérieur et plus mature</strong></li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Incident avec un enseignant progressiste :</strong></p>
+          <blockquote>
+            <strong>Derek :</strong> « Et Alf dit : "C'est bon, m'sieur" [en rencontrant un enseignant dans un pub] et il ose pas répondre [...] et le lendemain : "Viens me voir, Alf" [...] "Qu'est-ce que tu faisais là-bas hier soir ?" [...] "Eh bien, tu ne crois pas que c'était comme recevoir un bon coup dans les gencives ?" [...] "Eh bien, ne me parle plus à moins que je te parle en premier." »
+          </blockquote>
+        </div>
+
+        <h3>L'incident du dernier jour d'école</h3>
+
+        <div class="callout danger">
+          <p><strong>Importance symbolique :</strong></p>
+          <p>Il est <mark>très important</mark> que le dernier déjeuner de leur dernier trimestre se fasse dans un pub avec la plus grande quantité possible d'alcool.</p>
+          <p>→ Moment où ils se libèrent enfin de l'école, moment dont il faudra se souvenir des années plus tard.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Spanksy (entretien sur le lieu de travail) :</strong></p>
+          <blockquote>
+            « C'est une chose spéciale. Cela n'arrive qu'une seule fois dans votre vie, pas vrai ? [...] Ce jour-là on était à l'école, vous voyez, on était des gamins à l'école, mais le jour d'après j'étais au travail [...]. Si qu'on avait pas fait ça vous savez, on s'en serait pas souvenu [...]. Non, quand on a fait ça, on a quelque chose pour se rappeler le dernier jour, on a quelque chose pour se rappeler l'école. »
+          </blockquote>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Réaction de la direction :</strong></p>
+          <ul>
+            <li>« Les gars » arrivent en retard, puant l'alcool, certains ivres</li>
+            <li>Le principal fait appel à la <strong>police</strong></li>
+            <li>Scénario étrange : tentatives d'éviter le policier</li>
+            <li>« Les gars » sont tancés violemment par le policier</li>
+            <li>Lettre aux parents menaçant de ne pas délivrer de diplôme final</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Lettre du principal à propos de Spike :</strong></p>
+          <blockquote>
+            « Il était évident que votre fils avait bu, et son comportement, par la suite, était plutôt peu coopératif, insolent et presque agressif. Il paraissait vouloir trouver une justification à son attitude et est allé jusqu'à comparer l'école à Colditz. »
+          </blockquote>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Réaction des parents :</strong></p>
+          <p>Certains parents des « gars » partagent le point de vue de leurs fils.</p>
+          <p>Aucun d'entre eux n'accepte l'offre du principal de venir le voir.</p>
+          <blockquote>
+            <strong>Will :</strong> « Notre mère a gardé toutes les lettres [...]. "Eh bien, ça sera agréable de les relire, pas vrai ? Les montrer à tes gamins, tu sais, genre quelle terreur tu étais." »<br><br>
+            <strong>Spanksy :</strong> « Oh, ah ! [Mon père] a ri, et puis il a dit : "Marrant qu'ils envoient une lettre" [...]. Le père de Joey est venu et ils ont bien rigolé de tout ça. »
+          </blockquote>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Conclusion :</strong></p>
+          <p>Peu importe les menaces, pour « les gars » tout cet épisode « en vaut la peine ».</p>
+          <p>→ Épisode scolaire le plus souvent raconté, embelli et exagéré plus tard sur leur lieu de travail.</p>
+          <p>→ Devient rapidement un élément de <mark>folklore personnalisé</mark>.</p>
+        </div>
+      </section>
+
+      <!-- LE GROUPE INFORMEL -->
+      <section class="card" id="groupe">
+        <div class="copybar"><button class="btn ghost" data-copy="#groupe">📋 Copier</button></div>
+        <h2>2. Le groupe informel</h2>
+        
+        <div class="callout">
+          <p><strong>Poème écrit par Derek pendant un cours d'anglais :</strong></p>
+          <blockquote>
+            Le soir on sort dans la rue<br>
+            Dérangeant les autres gens,<br>
+            Sans doute qu'on est antisociaux,<br>
+            Mais on aime ça.<br>
+            Les vieilles générations<br>
+            Elles aiment pas nos cheveux,<br>
+            Ou les vêtements qu'on met<br>
+            On dirait qu'ils aiment nous critiquer,<br>
+            Je sais pas ce que je ferai<br>
+            si j'avais pas le gang.
+          </blockquote>
+        </div>
+
+        <h3>Opposition entre formel et informel</h3>
+
+        <div class="callout danger">
+          <p><strong>Opposition classique :</strong></p>
+          <p>L'opposition peut être vue comme un exemple classique de l'opposition entre le <mark>formel et l'informel</mark>.</p>
+        </div>
+
+        <h4>La zone du formel : l'école</h4>
+
+        <div class="callout points">
+          <p><strong>Caractéristiques du formel :</strong></p>
+          <ul>
+            <li>Structure très claire : bâtiment, règles, pratique pédagogique</li>
+            <li>Personnel hiérarchisé</li>
+            <li>Pouvoirs s'appuyant en fin de compte sur <strong>l'État</strong></li>
+            <li>« La pompe et la majesté de la loi »</li>
+            <li>Bras répressif : la police</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Les « fayots » et le formel :</strong></p>
+          <p>Les « fayots » s'investissent dans cette structure formelle.</p>
+          <p>En échange d'une certaine perte d'autonomie, ils comptent sur les gardiens officiels pour faire observer les règles saintes.</p>
+          <p>→ « Ce qui est librement sacrifié par les fidèles doit être enlevé aux infidèles. »</p>
+        </div>
+
+        <h4>La zone de l'informel : la culture anti-école</h4>
+
+        <div class="callout">
+          <p><strong>Caractéristiques de l'informel :</strong></p>
+          <ul>
+            <li>Les demandes intrusives du formel sont <strong>niées</strong></li>
+            <li>Opposition exprimée dans le style, micro-interactions, discours privés</li>
+            <li>Marquée par un <strong>retrait dans l'informel</strong></li>
+            <li>S'exprime juste au-delà de la portée de « la règle »</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Infrastructure nécessaire :</strong></p>
+          <p>La culture anti-école ne se fonde pas sur le vide. Elle a besoin de sa propre base matérielle : <mark>le groupe social</mark>.</p>
+          <p>Le <strong>groupe informel</strong> est :</p>
+          <ul>
+            <li>L'unité de base de cette culture</li>
+            <li>La source fondamentale et première de sa résistance</li>
+            <li>Ce qui situe et rend possibles tous les autres éléments</li>
+            <li>Ce qui distingue de manière décisive « les gars » des « fayots »</li>
+          </ul>
+        </div>
+
+        <h3>Importance du groupe</h3>
+
+        <div class="callout ex">
+          <p><strong>Joey (discussion de groupe) :</strong></p>
+          <blockquote>
+            « On se voit tous les jours, pas vrai, à l'école [...]. C'est ça, on s'est trouvé des façons de parler, des façons d'agir, et puis on méprise les Pakis, les Jamaïcains et tous ceux qui sont pas comme nous... pour tous les nuls et ces putain de fayots et tous ceux-là. [...] On commence à connaître tout ça, maintenant, comme on commence à connaître toutes les ficelles, genre comment éviter les leçons et tout, et on sait comment se fumer une clope en douce. [...] Tous les copains sont là [...] pendant toute l'année [...]. On peut pas tenir dix minutes dans cette école, sans se marrer avec un truc ou un autre. »<br><br>
+            <strong>PW :</strong> « Vos potes, ils sont vraiment très importants pour vous à l'école en ce moment ? »<br>
+            <strong>Joey :</strong> « Y sont plus ou moins ce qu'il y a de mieux. »
+          </blockquote>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Impossibilité de la culture individuelle :</strong></p>
+          <p>« Être un des gars », dans son essence, ne peut se faire qu'à travers le groupe.</p>
+          <ul>
+            <li>Impossible de former une culture distinctive par soi-même</li>
+            <li>On ne peut pas générer tout seul l'amusement, une ambiance et une identité sociale</li>
+            <li><mark>Rejoindre la culture anti-école = se joindre à un groupe</mark></li>
+            <li>Apprécier cette culture = être avec le groupe</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Discussion de groupe sur « faire partie des gars » :</strong></p>
+          <blockquote>
+            <strong>Joey :</strong> « Quand on glande tout seul, c'est pas fabuleux, mais quand on glande avec ses potes, alors on est tous ensemble, on se marre et on glande. »<br><br>
+            <strong>Bill :</strong> « Si on fait pas ce que font les autres, on se sent rejeté. »<br><br>
+            <strong>Spanksy :</strong> « Quand je vais pas à l'école un jour, quand on y retourne le lendemain, et il s'est passé quelque chose le jour où t'es pas venu, on se dit : "Pourquoi j'ai séché ce jour-là ? J'aurais pu sacrément m'amuser." »<br><br>
+            <strong>Will :</strong> « Genre en sixième ou en cinquième [...] t'es un peu fayot [...]. Et puis t'as envie d'essayer pour savoir ce que c'est d'être comme eux... faire partie des gars, t'as envie de goûter à ça, de pas être fayot, et alors t'y prends goût. »
+          </blockquote>
+        </div>
+
+        <h3>Les « règles » informelles</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Groupes informels mais pas sans règles :</strong></p>
+          <p>Ces groupes ont des règles, bien que typiquement formulées <mark>en opposition</mark> à ce que les « règles » signifient le plus souvent.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Discussion de groupe :</strong></p>
+          <blockquote>
+            <strong>PW :</strong> « Est-ce qu'il y a des règles dans votre groupe ? »<br>
+            <strong>Pete :</strong> « On désobéit aux autres règles. »<br>
+            <strong>Fuzz :</strong> « Mais on a pas de règles entre nous, pas vrai ? »<br>
+            <strong>Pete :</strong> « On les a mises à l'envers. »<br>
+            <strong>Will :</strong> « On a pas de règles mais on a des trucs entre nous [...]. J'irai pas me taper la gonzesse de quelqu'un ou la gonzesse de Joey, et ils feraient pareil avec moi [...]. Genre tu lui files une clope, eh ben t'attends qu'on t'en rende une, et tout. »<br>
+            <strong>Fred :</strong> « C'est pas des règles, c'est juste une entente, en fait. [...] Comme larrons en foire, c'est ce qu'on dit, on se tient les coudes. »
+          </blockquote>
+        </div>
+
+        <h3>Le tabou universel : ne pas cafter</h3>
+
+        <div class="callout danger">
+          <p><strong>Tabou le plus sacré :</strong></p>
+          <p>Tabou universel qui traverse les groupes informels : <mark>interdiction de transmettre des informations compromettantes</mark> sur d'autres à ceux qui détiennent le pouvoir formel.</p>
+          <p><strong>« Les gars » :</strong> grassing (cafter)<br>
+          <strong>Le personnel :</strong> dire la vérité</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Enjeu de légitimité :</strong></p>
+          <p>Dénoncer enfreint l'essence même du groupe informel : le maintien de codes d'opposition contre la pénétration par « la règle ».</p>
+          <p>La « vérité » est le complément formel du « caftage ».</p>
+          <p>→ Ce n'est qu'en incitant quelqu'un à « cafter » que la primauté de l'organisation formelle peut être maintenue.</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Lutte atavique :</strong></p>
+          <p>Incident sérieux + purge qui s'ensuit = lutte atavique autour de l'autorité et de la légitimité.</p>
+          <ul>
+            <li>L'école doit gagner</li>
+            <li>Quelqu'un doit finalement « cafter »</li>
+            <li>→ Façon qui permet à l'école de se reproduire et de restaurer la foi des « fayots »</li>
+          </ul>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Celui qui a cafté devient spécial, faible et marqué :</strong></p>
+          <p>« Les gars » se lancent dans une réflexion rétrospective massive et réévaluation permanente de l'imperfection de la personnalité du cafteur.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>« L'incident de l'extincteur » (discussion de groupe) :</strong></p>
+          <blockquote>
+            <strong>Joey :</strong> « Ça a été monté en épingle kèkchose de sacrément fabuleux. C'était juste comme ça [claque des doigts], un mollard dans l'océan [...], pareil qu'une clope à un coin de rue. »<br><br>
+            <strong>— :</strong> « Webby [en marge de la culture anti-école] a cafté. »<br><br>
+            <strong>Joey :</strong> « Simmondsy m'a pris à part et a dit : "Quelqu'un de votre groupe a avoué et a voulu rejeter toute la responsabilité sur Fuzz." Mais il avait parlé qu'à Webby. »<br><br>
+            [Puis récits de Webby qui a failli cafter dans d'autres circonstances]
+          </blockquote>
+        </div>
+
+        <h3>Développement d'une double capacité</h3>
+
+        <div class="callout points">
+          <p><strong>Sensibilité à la dimension invisible :</strong></p>
+          <p>L'appartenance au groupe informel rend l'individu sensible à la <mark>dimension invisible et informelle de la vie en général</mark>.</p>
+          <p>Immenses territoires inconnus s'ouvrent derrière la définition officielle des choses.</p>
+        </div>
+
+        <div class="callout">
+          <p><strong>Double capacité :</strong></p>
+          <ol>
+            <li>Comprendre les descriptions et objectifs <strong>publics</strong></li>
+            <li>Percevoir ce qu'ils <strong>cachent</strong>, analyser leurs répercussions, élaborer ce qui va se passer en réalité</li>
+          </ol>
+          <p>→ Ressentie comme une <mark>maturation</mark> : on est « à la page », on sait « comment ça marche ».</p>
+          <p>→ Savoir « de l'intérieur » qui permet de gérer sa journée sans trop de problèmes.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Joey :</strong></p>
+          <blockquote>
+            « L'école, elle apporte foutrement rien [...]. Une fois qu'on a appris les bases. Vous comprenez, l'école, putain, c'est quatre heures par jour. Mais c'est pas les profs qui vous façonnent, c'est les putain de gamins avec qui on est. À l'école, on est avec les profs que ⅓ % du temps, les deux autres tiers, merde, on fait que bavarder, on cherche la bagarre, putain, on traîne et c'est tout. »
+          </blockquote>
+        </div>
+
+        <h3>Réseau et contact de classe</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Le groupe ouvre des possibilités :</strong></p>
+          <ul>
+            <li>Contacts permettant de construire des <strong>cartes alternatives de la réalité sociale</strong></li>
+            <li>Éléments divers d'information pour découvrir le fonctionnement des choses</li>
+            <li>Rencontre d'autres groupes → puis d'autres groupes encore</li>
+            <li>Groupes dans l'école se fondent avec groupes de quartier</li>
+            <li>→ Création d'un <mark>réseau</mark> transmettant un savoir et des points de vue particuliers</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Culture de classe :</strong></p>
+          <p>Seule l'infrastructure du groupe informel rend possible un <mark>contact de classe spécifique</mark>, ou culture de classe, différente de la culture dominante.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Forme d'échange alternative :</strong></p>
+          <p>La culture anti-école a déjà élaboré une forme d'échange, de troc, fondée sur la « fauche », la « combine » et « l'étranger ».</p>
+          <blockquote>
+            <strong>Fuzz :</strong> « Disons qu'y a un type qui dit un truc du genre : "J'aimerais, je voudrais une cassette, genre pas cher." Bon, on en cause. Un des nôtres, il entend parler d'une cassette pas chère [...], comme qui dirait qu'il s'en occupe et il dit : "C'est bon, je vais te la trouver, la cassette." »
+          </blockquote>
+          <p>→ Les valeurs et interprétations culturelles circulent « illicitement » et informellement, exactement comme les produits.</p>
+        </div>
+      </section>
+
+      <!-- GLANDER, ARNAQUER, SÉCHER -->
+      <section class="card" id="glander">
+        <div class="copybar"><button class="btn ghost" data-copy="#glander">📋 Copier</button></div>
+        <h2>3. Glander, arnaquer et sécher</h2>
+        
+        <div class="callout danger">
+          <p><strong>Lutte pour l'espace :</strong></p>
+          <p>L'opposition à l'école se manifeste avant tout dans la lutte pour arracher un <mark>espace symbolique et physique</mark> à l'institution et à ses règlements.</p>
+          <p>Désir de faire échouer ce qui est perçu comme son objectif premier : vous faire « travailler ».</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Récompense :</strong></p>
+          <p>Y parvenir et en obtenir une récompense – ce sentiment d'un <strong>contrôle sur soi</strong> – contribuent en profondeur au développement de pratiques culturelles et de codes informels.</p>
+        </div>
+
+        <h3>Gestion du système formel</h3>
+
+        <div class="callout warn-box">
+          <p><strong>Quand la culture anti-école est complètement développée :</strong></p>
+          <p>Ses membres savent très bien gérer le système formel et savent en limiter les demandes pour en faire le moins possible.</p>
+          <p>Ils savent exploiter la complexité des systèmes modernes d'enseignement :</p>
+          <ul>
+            <li>Enseignement sans groupes de niveau</li>
+            <li>Emplois du temps bloqués</li>
+            <li>Options du RSLA (programme d'allongement de la scolarité)</li>
+          </ul>
+          <p>→ Pour en tirer au minimum le fait d'être simplement <mark>noté présent</mark>.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Discussion de groupe sur le programme scolaire :</strong></p>
+          <blockquote>
+            <strong>Joey :</strong> « Du lundi après-midi, on a que dalle, pas vrai ? Pas grand-chose qui touche les devoirs, le mardi après-midi on a natation et ils vous mettent dans une salle de classe pour le reste de l'aprèm, le mercredi après-midi on a sport et il y a plus que le jeudi et le vendredi pour travailler, si on peut dire que c'est du travail. La dernière leçon le vendredi après-midi, en général, on allait glander, la moitié d'entre nous séchait les cours et l'autre moitié allait en classe pour s'asseoir et dormir un peu. »<br><br>
+            <strong>Spanksy :</strong> « Sécher le cours, aller sur le remblai, fumer une clope et puis, la leçon d'après, aller voir le prof, vous savez, celui qui va faire l'appel. »<br><br>
+            <strong>Bill :</strong> « C'est facile de rentrer chez soi aussi, comme lui [Eddie]... mercredi après-midi, il a été marqué présent et puis il est rentré chez lui. »<br><br>
+            <strong>Eddie :</strong> « Le mercredi après-midi, chuipas supposé être à l'école, je devrais être au collège technique. »
+          </blockquote>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Écrire :</strong></p>
+          <blockquote>
+            <strong>PW :</strong> « Quand avez-vous écrit quelque chose pour la dernière fois ? »<br>
+            <strong>Fuzz :</strong> « Oh, d'accord, la dernière fois c'était en orientation professionnelle, pasque j'ai écrit "oui" sur un bout de papier, ça m'a fendu le cœur. »<br>
+            <strong>PW :</strong> « Pourquoi fendu le cœur ? »<br>
+            <strong>Fuzz :</strong> « Écrire, vous comprenez, pasque je voulais essayer de faire tout le trimestre sans rien écrire. Pasque, depuis qu'on a repris l'école, j'ai rien fait [on était au milieu du trimestre]. »
+          </blockquote>
+        </div>
+
+        <h3>Mobilité informelle des élèves</h3>
+
+        <div class="callout danger">
+          <p><strong>Au-delà de l'école buissonnière :</strong></p>
+          <p>L'école buissonnière n'est qu'un moyen peu précis pour mesurer le rejet de l'école.</p>
+          <p>Plus exactement : <mark>mobilité informelle des élèves</mark>.</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Capacité extraordinaire :</strong></p>
+          <p>Certains des « gars » ont développé une capacité assez extraordinaire à se déplacer dans l'école comme ils veulent.</p>
+          <p>→ Ils construisent plus ou moins <strong>leur emploi du temps</strong> à partir de ce que l'école propose.</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Variations de la mobilité informelle :</strong></p>
+          <ul>
+            <li>Être en liberté hors de la salle de classe</li>
+            <li>Être en classe et ne pas travailler</li>
+            <li>Être dans une salle qui n'est pas la bonne</li>
+            <li>Parcourir les couloirs en cherchant des occasions de s'amuser</li>
+            <li>Dormir dans son coin</li>
+          </ul>
+          <p>Technique centrale : <mark>Capacité à éviter n'importe quel cours</mark> → préserver sa mobilité personnelle.</p>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Discussion de groupe :</strong></p>
+          <blockquote>
+            <strong>PW :</strong> « Mais est-ce que personne ne s'inquiète de ne pas vous voir dans sa classe ? »<br>
+            <strong>Fuzz :</strong> « Je demande un mot aux cuisiniers pour dire que je les aide. »<br>
+            <strong>John :</strong> « On va simplement le voir [l'enseignant] et on dit : "Il y a un travail que je dois faire." Il va dire : "Mais oui, naturellement", parce qu'ils veulent genre se débarrasser de nous. »<br>
+            <strong>Fuzz :</strong> « Particulièrement quand je leur demande. »<br><br>
+            <strong>Pete :</strong> « Vous connaissez les trous dans le couloir, je voulais pas aller faire du sport, y m'a dit d'aller chercher ses clés, alors je les ai balancées dans un des trous du couloir, et j'ai dû demander une torche pour les retrouver. »
+          </blockquote>
+        </div>
+
+        <div class="callout ex">
+          <p><strong>Embarras du choix :</strong></p>
+          <blockquote>
+            <strong>Will :</strong> « Ce qu'on a fait, on a joué aux cartes dans cette salle pasqu'on peut fermer la porte à clé. »<br>
+            <strong>PW :</strong> « C'est quelle salle, alors ? »<br>
+            <strong>Will :</strong> « Le centre de documentation, où on construit cette structure [une nouvelle estrade pour le principal adjoint], théoriquement. »<br>
+            <strong>PW :</strong> « Oh, vous n'avez pas fini de construire la structure ! »<br>
+            <strong>Will :</strong> « On aurait dû finir, on se couche en haut de la structure, on joue aux cartes, on essaye de dormir [...]. Eh bien, à la fin on s'ennuie, je préférerais aller m'asseoir dans la salle de classe, vous savez. »<br>
+            <strong>PW :</strong> « À quel genre de leçon tu aimerais assister ? »<br>
+            <strong>Will :</strong> « Euh, science, je crois, pasque kèkfois, là, on peut se marrer. »
+          </blockquote>
+        </div>
+
+        <h3>Attaque contre la notion officielle du temps</h3>
+
+        <div class="callout danger">
+          <p><strong>Auto-détermination = attaque contre le temps :</strong></p>
+          <p>Cette auto-détermination et les tentatives pour déjouer les objectifs formels sont également une véritable <mark>attaque contre la notion officielle du temps</mark>.</p>
+        </div>
+
+        <h4>La vision officielle du temps</h4>
+
+        <div class="callout points">
+          <p><strong>Tâche la plus complexe du principal adjoint :</strong></p>
+          <p>Organisation des emplois du temps dans les écoles importantes avec nombreuses options.</p>
+          <ul>
+            <li>Tout doit être intégré avec le plus grand soin</li>
+            <li>Premières semaines de chaque trimestre = révision perpétuelle</li>
+            <li>Le temps, comme l'argent, a de la valeur et ne doit pas être gaspillé</li>
+            <li>Matières transformées en <strong>blocs horaires</strong> qui doivent s'ajuster soigneusement</li>
+            <li>Le réglage du temps forme le programme autant que les bâtiments</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>En théorie :</strong></p>
+          <p>Il est possible de vérifier où se trouve chaque individu à tout moment de la journée (tableaux accrochés au mur du principal adjoint).</p>
+          <p><strong>En pratique avec « les gars » :</strong></p>
+          <p>Cela ne semble jamais fonctionner. Quand on désire les contacter, il est bien plus important de connaître et de comprendre leurs <mark>propres rythmes</mark> et les séquences de leurs mouvements.</p>
+        </div>
+
+        <h4>La vision des « gars » du temps</h4>
+
+        <div class="callout danger">
+          <p><strong>Grief le plus courant du personnel et des « fayots » :</strong></p>
+          <p>« Ils perdent un temps précieux. »</p>
+        </div>
+
+        <div class="callout points">
+          <p><strong>Pour « les gars », le temps n'est PAS :</strong></p>
+          <ul>
+            <li>Quelque chose qu'on gère avec précaution et judicieusement</li>
+            <li>Pour aboutir ensuite aux résultats désirés</li>
+          </ul>
+          <p><strong>Pour « les gars », le temps EST :</strong></p>
+          <ul>
+            <li>Quelque chose qu'ils veulent s'<mark>accaparer sur-le-champ</mark></li>
+            <li>Aspect de leur <strong>identité immédiate</strong> et de leur <strong>auto-détermination</strong></li>
+            <li>Sert à <strong>préserver un état</strong> (être avec « les gars »)</li>
+            <li>Et NON pas à aboutir à un objectif (obtenir des diplômes)</li>
+          </ul>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Sentiment d'urgence parfois :</strong></p>
+          <p>Oui, les individus voient arriver la fin du trimestre et le besoin de trouver du travail.</p>
+          <p>MAIS lorsqu'il s'agit de mobiliser leur culture, ils cherchent surtout à être <strong>libérés des contraintes de l'emploi du temps</strong> de l'institution.</p>
+          <p>Ce temps s'écoule pour l'essentiel avec les mêmes occupations, selon les mêmes unités. Il n'est pas planifié, et il n'est pas mesuré en termes de perte ou d'un échange attendu.</p>
+        </div>
+      </section>
+
+      <!-- LA "RIGOLADE" -->
+      <section class="card" id="rigoler">
+        <div class="copybar"><button class="btn ghost" data-copy="#rigoler">📋 Copier</button></div>
+        <h2>4. « rigoler »</h2>
+        
+        <div class="callout">
+          <p><strong>Joey :</strong></p>
+          <p>« Même les communistes rigolent. »</p>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Outil à multiples facettes :</strong></p>
+          <p>L'espace conquis sur l'école et ses règles par le groupe informel est utilisé pour la formation et le développement d'aptitudes culturelles spécifiques consacrées principalement à la <mark>« rigolade »</mark>.</p>
+          <p>La « rigolade » est un outil d'une <strong>importance extraordinaire</strong> dans la culture anti-école.</p>
+        </div>
+
+        <h3>Multiples fonctions de la « rigolade »</h3>
+
+        <div class="callout points">
+          <p><strong>Caractéristique définissant l'appartenance :</strong></p>
+          <p>Comme vu plus haut, la capacité à produire la « rigolade » est une des caractéristiques qui définissent l'appartenance au groupe des « gars ».</p>
+          <p>→ « On peut les faire rigoler, ils peuvent pas nous faire rigoler. »</p>
+        </div>
+
+        <div class="callout warn-box">
+          <p><strong>Sert également dans de nombreux contextes :</strong></p>
+          <ul>
+            <li>Vaincre l'ennui</li>
+            <li>Surmonter les épreuves et les problèmes</li>
+            <li>Se sortir de n'importe quelle situation</li>
+          </ul>
+        </div>
+
+        <div class="callout danger">
+          <p><strong>Analogie structurante :</strong></p>
+          <p>Par de nombreux aspects, la « rigolade » est l'instrument préféré de l'<mark>informel</mark>, comme l'<mark>ordre</mark> est celui du formel.</p>
+        </div>
+
+        <h3>Conscience de l'importance de la « rigolade »</h3>
+
+        <div class="callout ex">
+          <p><strong>Joey (entretien individuel) :</strong></p>
+          <blockquote>
+            « Je pense que la putain de rigolade est ce qu'y a de plus important dans tous les putain de cas. Y a rien qui peut m'empêcher de rigoler. [...] Je me rappelle un jour, y avait moi, John et cet autre gars, ouais, et... »
+          </blockquote>
+          <p class="muted">[La transcription s'arrête ici dans l'extrait fourni]</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+
+  $('#toggleTheme').addEventListener('click', () => {
+    document.body.setAttribute('data-theme', document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+  });
+  $('#btnPrint').addEventListener('click', () => window.print());
+  $('#btnScrollFC').addEventListener('click', () => $('#flashcards').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+
+  $$('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const el = document.querySelector(btn.getAttribute('data-copy'));
+      if (!el) return;
+      try {
+         
+        await navigator.clipboard.writeText(el.innerText.trim());
+        btn.textContent = '✅ Copié !';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      } catch (e) {
+        btn.textContent = '❌ Erreur';
+        setTimeout(() => btn.textContent = '📋 Copier', 1500);
+      }
+    });
+  });
+
+  const CARDS = [
+    // INTRODUCTION
+    { q: "Quel est le terrain d'étude de Paul Willis et sa méthode ?", a: "Ethnographie auprès d'un groupe de jeunes garçons de la classe ouvrière dans une école anglaise (Hammertown Boys) à la fin des années 1970.\n\nMéthode :\n- Observations participantes\n- Entretiens individuels et discussions de groupe\n- Suivi longitudinal (école → travail)\n- Transcriptions détaillées préservant le langage" },
+    { q: "Quels sont les deux groupes principaux identifiés par Willis ?", a: "1) « LES GARS » (the lads) :\n- Opposition active à l'école\n- Culture anti-école développée\n- Valorisation de l'autonomie\n\n2) LES CONFORMISTES (« ear'oles »/fayots/lobes) :\n- Investissement dans l'école\n- Respect de l'autorité\n- Défense du concept d'enseignants\n- Passivité" },
+    { q: "Pourquoi « les gars » appellent-ils les conformistes « ear'oles » (trous d'oreille) ?", a: "Le terme suggère la PASSIVITÉ et l'ABSURDITÉ des conformistes :\n\n- L'oreille = organe des moins expressifs du corps\n- Toujours en RÉCEPTION rigide\n- Jamais animée par son propre feu\n- Jamais en train de faire, toujours à l'écoute\n- Molle et facile à rendre obscène" },
+
+    // OPPOSITION À L'AUTORITÉ
+    { q: "Quelle est la dimension la plus fondamentale de la culture anti-école ?", a: "L'opposition ENRACINÉE, GÉNÉRALE et PERSONNALISÉE à l'« AUTORITÉ ».\n\nJoey : « Ils peuvent nous punir. Ils sont plus grands que nous, ils représentent un établissement plus grand que nous [...] on essaye de prendre notre revanche. C'est, euh, ne pas apprécier l'autorité, je crois. »" },
+    { q: "Comment « les gars » inversent-ils les valeurs défendues par l'autorité ?", a: "VALEURS TRADITIONNELLES → PERÇUES NÉGATIVEMENT :\n- Zèle, égards, respect → signes de soumission\n- Politesse → preuve qu'on est un « crétin soumis »\n- Obéissance → manque de franchise\n\nJoey : « Ils [mes futurs enfants] seraient pas des putain de crétins soumis. Y diraient ce qu'ils pensent, des gens plutôt droits dans leurs bottes. »" },
+    { q: "Comment s'exprime l'opposition à l'autorité selon Willis ?", a: "Surtout par un STYLE vécu sous forme d'innombrables petites actions :\n\n- Spécifiques à l'institution scolaire\n- Instantanément reconnues par les enseignants\n- Partie presque RITUELLE de la vie quotidienne\n- « Les enseignants sont portés sur les thèses du complot. Ils y sont obligés. »" },
+    { q: "Quels sont les comportements typiques en classe de « les gars » ?", a: "ENTRÉE EN CLASSE :\n- Clins d'œil de conspirateurs\n- Mouvement bouillonnant\n- Excuses toutes prêtes\n\nEN CLASSE :\n- Grincements de chaises permanents\n- Chuchotements de désapprobation\n- Gigotages permanents\n- BD et photos de nus sous les pupitres\n- Dialogue mimé et imaginaire\n- Fous rires aux sous-entendus sexuels" },
+    { q: "Comment « les gars » se sentent-ils supérieurs aux « fayots » ?", a: "Instrument principal : L'AMUSEMENT, L'INDÉPENDANCE et L'EXCITATION — « RIGOLER ».\n\nSpanksy : « Qu'est-ce qu'ils auront comme souvenirs de leur vie scolaire ? Assis en classe, à se faire chier les couilles [...] tandis que nous, on se rappelle, se battre contre les Pakis [...]. Certains des trucs qu'on a faits aux profs, on se marrera bien quand on s'en souviendra. »" },
+    { q: "Dans quel domaine « les gars » ressentent-ils particulièrement leur supériorité ?", a: "Dans le domaine SEXUEL.\n\nJoey : « Nous on a tous été avec des femmes [...]. On a compté [...] vingt-quatre en seconde, pour cent gamins, ça fait un quart. [...] Tom Bradley, lui il a rien connu de tout ça. Il a jamais été avec une femme [...]. Il y aura droit plus tard. »" },
+    { q: "Quelle est la réaction des conformistes face à « les gars » ?", a: "Mélange de PEUR et de FRUSTRATION :\n\n- Peur de se laisser prendre dans le même filet disciplinaire\n- Frustration : « les gars » sont un obstacle au flux de l'éducation\n- Demande d'autorité renforcée : « Ils devraient être bien plus stricts »\n- Souhait que le personnel se charge des transgressions\n\n« Quelquefois, j'aimerais qu'ils prennent leurs affaires et qu'ils se barrent. »" },
+    { q: "Quels sont les trois objets symboliques de consommation saisis par « les gars » ?", a: "1) VÊTEMENTS\n2) CIGARETTES\n3) ALCOOL\n\n→ Produits du capitalisme DÉTOURNÉS pour leurs propres objectifs de RÉSISTANCE et d'opposition à l'école." },
+    { q: "Quelle est l'importance des vêtements pour « les gars » ?", a: "ÉLÉMENT LE PLUS VISIBLE de leur résistance :\n\n- Premier signe du passage dans le groupe\n- Transformation rapide des vêtements/coiffure\n- CERTAINEMENT PAS l'uniforme de l'école\n- Rarement une cravate\n- Couleurs calculées pour maximum de distinction\n\nConflit autour de l'habillement = terrain privilégié de la lutte contre l'autorité\n→ Question sur la LÉGITIMITÉ de l'école" },
+    { q: "Quel est le rôle de la culture commerciale jeune dans le style vestimentaire ?", a: "Elle fournit une LEXICOGRAPHIE DE STYLE avec des codes déjà connotés qui peut être ADAPTÉE par « les gars » pour exprimer leurs propres codes locaux.\n\nBien que d'origine commerciale, la manière dont le style est saisi possède une AUTHENTICITÉ et une EXPRESSIVITÉ PERSONNELLE DIRECTE." },
+    { q: "Quelle est la double articulation du style vestimentaire ?", a: "Le style permet SIMULTANÉMENT de :\n\n1) Faire un « doigt d'honneur » à l'école\n2) Se différencier des « fayots »\n3) Se rendre plus SÉDUISANTS pour le sexe opposé\n\n→ Association avec la maturité et la séduction sexuelle (activités interdites à l'école)\n→ Cette double articulation est CARACTÉRISTIQUE de la culture anti-école" },
+    { q: "Quelle est l'importance du tabac dans la culture anti-école ?", a: "PRINCIPALE CAUSE de disputes après l'habillement :\n\n- Caractéristique qui distingue « les gars » des « fayots »\n- La plupart fument ET sont VUS en train de fumer\n- Quintessence : « La cigarette devant le portail »\n- Grande partie du temps passée à planifier « une clope en douce »\n- Affaire d'HONNEUR : fumer en public malgré les règles" },
+    { q: "Pourquoi le tabac est-il lié au mensonge ?", a: "Le tabac devient particulièrement problématique quand il est lié au MENSONGE :\n\nSpanksy : « On est rentrés, j'ai dit : On fumait pas [...] et il est devenu dingue. [...] Il a piqué une crise, il a dit : Me traiter de menteur. »\n\n→ Direction punit automatiquement toute infraction\n→ « Les gars » nient systématiquement" },
+    { q: "Comment « les gars » repèrent-ils les enseignants sympathisants ?", a: "Façon révélatrice : voir quels enseignants NE RÉAGISSENT PAS devant une cigarette allumée sans équivoque (généralement les plus jeunes).\n\nFuzz : « Archy, y me voit fumer presque tous les matins [...]. Il a jamais rien dit. »\n\n→ Signe qu'il y a un « traître/sympathisant/faiblard » dans le camp de l'école" },
+    { q: "Pourquoi le tabac est-il valorisé par « les gars » ?", a: "Par son association avec des VALEURS ET PRATIQUES ADULTES.\n\nLe monde adulte, particulièrement le MONDE ADULTE MASCULIN ET OUVRIER, devient source pour :\n- La résistance\n- L'exclusion\n\n→ La cigarette valorisée comme le style vestimentaire : double code (école + extérieur)" },
+    { q: "Quelle est l'importance symbolique de l'alcool ?", a: "SIGNAL LE PLUS DÉCISIF pour faire comprendre que l'individu :\n\n- Est SÉPARÉ de l'école\n- Existe dans un mode d'être social ALTERNATIF, SUPÉRIEUR et plus MATURE\n\nRécits d'enseignants apercevant des enfants dans un pub = racontés avec EXCITATION et DÉLECTATION (plus que pour le tabac)" },
+    { q: "Pourquoi l'incident du dernier jour d'école est-il si important ?", a: "Spanksy : « C'est une chose spéciale. Cela n'arrive qu'une seule fois dans votre vie, pas vrai ? Ce jour-là on était à l'école, vous voyez, on était des gamins à l'école, mais le jour d'après j'étais au travail. [...] Si qu'on avait pas fait ça, on s'en serait pas souvenu [...]. On a quelque chose pour se rappeler le dernier jour, on a quelque chose pour se rappeler l'école. »\n\n→ MOMENT DE LIBÉRATION FINALE\n→ Devient élément de FOLKLORE PERSONNALISÉ" },
+    { q: "Comment la direction réagit-elle à la cuite du dernier jour ?", a: "RÉACTION VIOLENTE :\n\n- Appel à la POLICE\n- « Les gars » sont tancés violemment\n- Lettre aux parents menaçant de ne pas délivrer de diplôme\n- Lettre du principal : « Son comportement était plutôt peu coopératif, insolent et presque agressif. Il est allé jusqu'à comparer l'école à Colditz. »" },
+    { q: "Quelle est la réaction des parents face à l'incident de la cuite ?", a: "Certains parents PARTAGENT le point de vue de leurs fils :\n\n- AUCUN n'accepte l'offre du principal de venir le voir\n- Mère de Will : « Ça sera agréable de les relire, pas vrai ? Les montrer à tes gamins, genre quelle terreur tu étais. »\n- Père de Spanksy : « Il a ri, et puis il a dit : Marrant qu'ils envoient une lettre [...]. Le père de Joey est venu et ils ont bien rigolé de tout ça. »" },
+    { q: "Pourquoi boire DOIT se faire à l'heure du déjeuner ?", a: "Pas simplement pour marquer une transition neutre – un simple rituel.\n\nC'est un REJET DÉCISIF, une CONDAMNATION :\n\n- Pour DÉFIER l'école\n- Moyen dont les « fayots » sont incapables\n- Devant lequel la direction ne peut que difficilement réagir\n- TRANSCENDANCE de la vie d'adulte (la vraie vie) par rapport à la vie adolescente oppressante à l'école" },
+
+    // LE GROUPE INFORMEL
+    { q: "Quelle est l'opposition structurelle centrale dans la culture anti-école ?", a: "Opposition classique entre le FORMEL et l'INFORMEL :\n\nFORMEL (l'école) :\n- Structure claire, règles, personnel hiérarchisé\n- Pouvoir s'appuyant sur l'État\n- Les « fayots » s'y investissent\n\nINFORMEL (culture anti-école) :\n- Demandes du formel sont NIÉES\n- Opposition dans le style, micro-interactions, discours privés\n- Retrait dans l'informel\n- S'exprime juste au-delà de la portée de « la règle »" },
+    { q: "Quelle est la base matérielle de la culture anti-école ?", a: "La culture anti-école ne se fonde pas sur le vide. Elle a besoin de sa propre infrastructure :\n\n→ Le GROUPE SOCIAL\n\nLe groupe informel est :\n- L'UNITÉ DE BASE de cette culture\n- La source FONDAMENTALE et PREMIÈRE de sa résistance\n- Ce qui situe et rend POSSIBLES tous les autres éléments\n- Ce qui DISTINGUE de manière décisive « les gars » des « fayots »" },
+    { q: "Pourquoi le groupe est-il essentiel à la culture anti-école ?", a: "Joey : « Y sont plus ou moins ce qu'il y a de mieux. »\n\nIMPOSSIBILITÉ DE LA CULTURE INDIVIDUELLE :\n- Impossible de former une culture distinctive par soi-même\n- On ne peut pas générer tout seul l'amusement, une ambiance et une identité sociale\n\n→ REJOINDRE la culture anti-école = SE JOINDRE à un groupe\n→ APPRÉCIER cette culture = ÊTRE avec le groupe" },
+    { q: "Comment le groupe structure-t-il l'expérience scolaire ?", a: "Joey : « On se voit tous les jours [...]. On s'est trouvé des façons de parler, des façons d'agir [...]. On commence à connaître toutes les ficelles, genre comment éviter les leçons [...]. Tous les copains sont là [...] pendant toute l'année [...]. On peut pas tenir dix minutes dans cette école, sans se marrer avec un truc ou un autre. »\n\n→ Le groupe rend l'école SUPPORTABLE et même AGRÉABLE" },
+    { q: "Qu'est-ce qui arrive quand on ne fait pas partie du groupe ?", a: "Bill : « Si on fait pas ce que font les autres, on se sent REJETÉ. »\n\nSpanksy : « Quand je vais pas à l'école un jour [...] et il s'est passé quelque chose le jour où t'es pas venu, on se dit : Pourquoi j'ai séché ce jour-là ? J'aurais pu sacrément m'amuser. »\n\nWill : « T'as envie d'essayer pour savoir ce que c'est d'être comme eux... faire partie des gars, t'as envie de goûter à ça, de pas être fayot, et alors t'y prends goût. »" },
+    { q: "Quelles sont les « règles » informelles du groupe ?", a: "Pete : « On désobéit aux autres règles. [...] On les a mises à l'envers. »\n\nPas de règles formelles MAIS des ENTENTES :\n- « J'irai pas me taper la gonzesse de quelqu'un »\n- « Tu lui files une clope, tu t'attends qu'on t'en rende une »\n- Fred : « Comme larrons en foire, on se tient les coudes »\n\n→ Formulées en OPPOSITION à ce que les « règles » signifient habituellement" },
+    { q: "Quel est le tabou le plus sacré du groupe informel ?", a: "TABOU UNIVERSEL : Interdiction de transmettre des informations compromettantes sur d'autres à ceux qui détiennent le pouvoir formel.\n\n« Les gars » : GRASSING (cafter)\nLe personnel : Dire la VÉRITÉ\n\n→ Dénoncer enfreint l'ESSENCE MÊME du groupe informel : le maintien de codes d'opposition contre la pénétration par « la règle »" },
+    { q: "Pourquoi forcer quelqu'un à « cafter » est-il si important pour l'école ?", a: "LUTTE ATAVIQUE autour de l'autorité et de la légitimité :\n\n- La « vérité » est le complément formel du « caftage »\n- Ce n'est qu'en incitant quelqu'un à « cafter » (violer le tabou le plus sacré) que la primauté de l'organisation formelle peut être maintenue\n- L'école DOIT gagner, quelqu'un doit finalement « cafter »\n- Façon qui permet à l'école de SE REPRODUIRE et de restaurer la foi des « fayots »" },
+    { q: "Que se passe-t-il pour celui qui a cafté ?", a: "Celui qui a cafté devient SPÉCIAL, FAIBLE et MARQUÉ.\n\n« Les gars » se lancent dans :\n- Réflexion rétrospective massive\n- Réévaluation permanente de l'imperfection de la personnalité du cafteur\n- « Imperfection toujours immanente mais qui n'avait pas encore été entièrement divulguée »\n\n→ Il est définitivement EXCLU du groupe informel" },
+    { q: "Quelle double capacité développe l'appartenance au groupe ?", a: "Sensibilité à la DIMENSION INVISIBLE et INFORMELLE de la vie en général.\n\nDOUBLE CAPACITÉ :\n1) Comprendre les descriptions et objectifs PUBLICS\n2) Percevoir ce qu'ils CACHENT, analyser leurs répercussions, élaborer ce qui va se passer EN RÉALITÉ\n\n→ Ressentie comme une MATURATION : on est « à la page », on sait « comment ça marche »\n→ Savoir « de l'intérieur » qui permet de gérer sa journée" },
+    { q: "Quel est le rôle du groupe selon Joey dans la socialisation ?", a: "Joey : « L'école, elle apporte foutrement rien [...]. Une fois qu'on a appris les bases. [...] L'école, putain, c'est quatre heures par jour. Mais c'est pas les profs qui vous façonnent, c'est les putain de gamins avec qui on est. À l'école, on est avec les profs que ⅓ % du temps, les deux autres tiers, merde, on fait que bavarder, on cherche la bagarre, putain, on traîne et c'est tout. »\n\n→ Les PAIRS sont l'agent principal de socialisation, PAS les enseignants" },
+    { q: "Comment le groupe permet-il un contact de classe spécifique ?", a: "Le groupe ouvre des possibilités :\n- Contacts → cartes ALTERNATIVES de la réalité sociale\n- Éléments d'information pour découvrir le fonctionnement des choses\n- Rencontre d'autres groupes → puis d'autres encore\n- Groupes dans l'école se fondent avec groupes de QUARTIER\n- Création d'un RÉSEAU transmettant un savoir et des points de vue particuliers\n\n→ Seule l'infrastructure du groupe informel rend possible un CONTACT DE CLASSE SPÉCIFIQUE, différent de la culture dominante" },
+    { q: "Quelle forme d'échange économique alternative la culture anti-école développe-t-elle ?", a: "Forme d'échange, de troc, fondée sur la « FAUCHE », la « COMBINE » et « L'ÉTRANGER » :\n\nFuzz : « Y a un type qui dit : J'aimerais une cassette, genre pas cher. Bon, on en cause. Un des nôtres, il entend parler d'une cassette pas chère [...], il dit : C'est bon, je vais te la trouver, la cassette. »\n\n→ Les valeurs et interprétations culturelles circulent « ILLICITEMENT » et INFORMELLEMENT, exactement comme les produits\n→ Modèle qui existe de façon bien plus complète dans le monde ouvrier adulte" },
+
+    // GLANDER, ARNAQUER, SÉCHER
+    { q: "Quelle est la manifestation principale de l'opposition à l'école ?", a: "Lutte pour arracher un ESPACE SYMBOLIQUE ET PHYSIQUE à l'institution et à ses règlements.\n\nDésir de faire échouer ce qui est perçu comme son objectif premier : vous faire « TRAVAILLER ».\n\n→ Y parvenir et en obtenir une récompense – sentiment d'un CONTRÔLE SUR SOI – contribue au développement de pratiques culturelles et de codes informels" },
+    { q: "Comment « les gars » gèrent-ils le système formel ?", a: "Quand la culture anti-école est complètement développée :\n\n- Savent très bien GÉRER le système formel\n- Savent en LIMITER les demandes pour en faire le moins possible\n- Exploitent la COMPLEXITÉ des systèmes modernes (sans groupes de niveau, emplois du temps bloqués, options RSLA)\n\n→ Pour en tirer au minimum le fait d'être simplement NOTÉ PRÉSENT" },
+    { q: "Comment « les gars » minimisent-ils le travail scolaire ?", a: "Joey : « Du lundi après-midi, on a que dalle [...]. Le mardi après-midi on a natation et ils vous mettent dans une salle de classe pour le reste de l'aprèm, le mercredi après-midi on a sport et il y a plus que le jeudi et le vendredi pour travailler, si on peut dire que c'est du travail. La dernière leçon le vendredi après-midi, en général, on allait glander, la moitié d'entre nous séchait les cours. »\n\nFuzz : « Je voulais essayer de faire tout le trimestre sans rien écrire. Depuis qu'on a repris l'école, j'ai rien fait. »" },
+    { q: "Qu'est-ce que la « mobilité informelle des élèves » ?", a: "L'école buissonnière n'est qu'un aspect peu précis. Plus exactement : MOBILITÉ INFORMELLE.\n\nCapacité extraordinaire à se déplacer dans l'école comme ils veulent :\n- Être en liberté hors de la salle de classe\n- Être en classe et ne pas travailler\n- Être dans une salle qui n'est pas la bonne\n- Parcourir les couloirs cherchant occasions de s'amuser\n- Dormir dans son coin\n\n→ Ils construisent plus ou moins LEUR EMPLOI DU TEMPS" },
+    { q: "Quelle est la technique centrale de la mobilité informelle ?", a: "CAPACITÉ À ÉVITER N'IMPORTE QUEL COURS → préserver sa mobilité personnelle.\n\nFuzz : « Je demande un mot aux cuisiniers pour dire que je les aide. »\n\nJohn : « On va simplement le voir et on dit : Il y a un travail que je dois faire. Il va dire : Mais oui, naturellement, parce qu'ils veulent genre se débarrasser de nous. »\n\nPete : « Je voulais pas aller faire du sport, y m'a dit d'aller chercher ses clés, alors je les ai balancées dans un des trous du couloir. »" },
+    { q: "Comment la mobilité peut-elle devenir un « embarras du choix » ?", a: "Will : « Ce qu'on a fait, on a joué aux cartes dans cette salle [le centre de documentation] [...]. On aurait dû finir [de construire la structure], on se couche en haut de la structure, on joue aux cartes, on essaye de dormir [...]. Eh bien, à la fin on s'ennuie, je préférerais aller m'asseoir dans la salle de classe. »\n\n→ Tellement de possibilités qu'il devient difficile de choisir\n→ Parfois préfèrent finalement assister à un cours « pasque kèkfois on peut se marrer »" },
+    { q: "Quelle est la tâche la plus complexe du principal adjoint ?", a: "ORGANISATION DES EMPLOIS DU TEMPS dans les écoles importantes :\n\n- Tout doit être intégré avec le plus grand soin\n- Premières semaines de chaque trimestre = révision perpétuelle\n- Le temps, comme l'argent, a de la valeur et ne doit pas être gaspillé\n- Matières transformées en BLOCS HORAIRES qui doivent s'ajuster\n- Le réglage du temps forme le PROGRAMME autant que les bâtiments\n\n→ En théorie : possible de vérifier où se trouve chaque individu à tout moment (tableaux au mur)" },
+    { q: "Comment « les gars » attaquent-ils la notion officielle du temps ?", a: "Auto-détermination et tentatives de déjouer les objectifs formels = ATTAQUE CONTRE LA NOTION OFFICIELLE DU TEMPS.\n\nGrief le plus courant du personnel/« fayots » : « Ils perdent un temps précieux. »\n\nMAIS pour « les gars » : En théorie, possible de vérifier où ils sont. En pratique, CELA NE FONCTIONNE JAMAIS. Il est plus important de connaître leurs PROPRES RYTHMES et séquences de mouvements." },
+    { q: "Quelle est la différence entre la vision officielle et celle des « gars » du temps ?", a: "VISION OFFICIELLE :\n- Temps géré avec précaution et judicieusement\n- Pour aboutir aux résultats désirés\n- Sert à atteindre un OBJECTIF (diplômes)\n\nVISION DES « GARS » :\n- Temps qu'ils veulent s'ACCAPARER SUR-LE-CHAMP\n- Aspect de leur identité immédiate et auto-détermination\n- Sert à PRÉSERVER UN ÉTAT (être avec « les gars »)\n- N'est pas planifié, pas mesuré en termes de perte ou d'échange" },
+
+    // LA "RIGOLADE"
+    { q: "Quelle est l'importance de la « rigolade » dans la culture anti-école ?", a: "Outil à MULTIPLES FACETTES d'une IMPORTANCE EXTRAORDINAIRE :\n\n- Caractéristique définissant l'appartenance : « On peut les faire rigoler, ils peuvent pas nous faire rigoler »\n- Vaincre l'ennui\n- Surmonter les épreuves et problèmes\n- Se sortir de n'importe quelle situation\n\nJoey : « Même les communistes rigolent. »" },
+    { q: "Quelle analogie Willis fait-il avec la « rigolade » ?", a: "Par de nombreux aspects, la « rigolade » est l'instrument préféré de l'INFORMEL, comme l'ORDRE est celui du FORMEL.\n\n→ Opposition structurelle fondamentale dans la culture anti-école" },
+    { q: "Comment Joey exprime-t-il l'importance de la « rigolade » ?", a: "Joey (entretien individuel) : « Je pense que la putain de rigolade est ce qu'y a de plus important dans tous les putain de cas. Y a rien qui peut m'empêcher de rigoler. »\n\n→ La « rigolade » est CENTRALE dans l'identité et la culture des « gars »" },
+
+    // CONCEPTS CLÉS
+    { q: "Quel est le paradoxe central de la reproduction sociale selon Willis ?", a: "Les jeunes de la classe ouvrière développent une culture de résistance à l'école qui, PARADOXALEMENT, les prépare parfaitement aux emplois ouvriers non qualifiés qu'ils occuperont.\n\n→ En résistant à l'école, ils apprennent les compétences (mobilité, débrouillardise, solidarité de groupe, rejet de l'autorité formelle) qui les préparent au travail manuel\n→ « Learning to Labour » = apprendre à devenir ouvrier EN résistant à l'école" },
+    { q: "Qu'est-ce que la « pénétration » culturelle chez Willis ?", a: "Capacité de « les gars » à VOIR À TRAVERS les discours officiels de l'école :\n\n- Comprennent que les diplômes ne leur garantissent rien\n- Perçoivent l'hypocrisie du système méritocratique\n- Savent que leur avenir est le travail manuel\n\nMAIS cette pénétration reste LIMITÉE :\n- Ne perçoivent pas les mécanismes de classe\n- Reproduisent le racisme et le sexisme\n- Acceptent finalement leur position de classe" },
+    { q: "Quels sont les principaux apports théoriques de Willis ?", a: "1) AGENCY de la classe ouvrière : les jeunes ne sont pas des victimes passives\n2) REPRODUCTION ACTIVE : ils participent activement à leur propre subordination\n3) CULTURE comme résistance ET adaptation\n4) Importance du GROUPE DE PAIRS dans la socialisation\n5) Dimension ETHNOGRAPHIQUE : donner la parole aux acteurs\n6) Montrer la COMPLEXITÉ et les CONTRADICTIONS de la résistance culturelle" }
+  ];
+
+  let currentIndex = 0;
+  let cardOrder = CARDS.map((_, i) => i);
+  let isFlipped = false;
+  let goodCount = 0;
+  let badCount = 0;
+
+  const flashcard = $('#flashcard');
+  const fcQuestion = $('#fcQuestion');
+  const fcAnswer = $('#fcAnswer');
+  const fcIndex = $('#fcIndex');
+  const fcTotal = $('#fcTotal');
+  const fcBar = $('#fcBar');
+  const fcGood = $('#fcGood');
+  const fcBad = $('#fcBad');
+
+  fcTotal.textContent = CARDS.length;
+
+  function updateCard() {
+    const card = CARDS[cardOrder[currentIndex]];
+    fcQuestion.textContent = card.q;
+    fcAnswer.textContent = card.a;
+    fcIndex.textContent = currentIndex + 1;
+    fcBar.style.width = ((currentIndex + 1) / CARDS.length * 100) + '%';
+    isFlipped = false;
+    flashcard.classList.remove('flipped');
+  }
+
+  function updateScore() {
+    fcGood.textContent = goodCount;
+    fcBad.textContent = badCount;
+  }
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    flashcard.classList.toggle('flipped', isFlipped);
+  }
+
+  function nextCard() {
+    currentIndex = (currentIndex + 1) % CARDS.length;
+    updateCard();
+  }
+
+  function prevCard() {
+    currentIndex = (currentIndex - 1 + CARDS.length) % CARDS.length;
+    updateCard();
+  }
+
+  function shuffleCards() {
+    for (let i = cardOrder.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cardOrder[i], cardOrder[j]] = [cardOrder[j], cardOrder[i]];
+    }
+    currentIndex = 0;
+    updateCard();
+  }
+
+  function resetCards() {
+    cardOrder = CARDS.map((_, i) => i);
+    currentIndex = 0;
+    goodCount = 0;
+    badCount = 0;
+    updateCard();
+    updateScore();
+  }
+
+  function speakText() {
+    const text = isFlipped ? CARDS[cardOrder[currentIndex]].a : CARDS[cardOrder[currentIndex]].q;
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'fr-FR';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    }
+  }
+
+  function markKnew() { goodCount++; updateScore(); nextCard(); }
+  function markDidntKnow() { badCount++; updateScore(); nextCard(); }
+
+  flashcard.addEventListener('click', flipCard);
+  $('#btnFlip').addEventListener('click', flipCard);
+  $('#btnNext').addEventListener('click', nextCard);
+  $('#btnPrev').addEventListener('click', prevCard);
+  $('#btnShuffle').addEventListener('click', shuffleCards);
+  $('#btnReset').addEventListener('click', resetCards);
+  $('#btnSpeak').addEventListener('click', speakText);
+  $('#btnKnew').addEventListener('click', markKnew);
+  $('#btnDidntKnow').addEventListener('click', markDidntKnow);
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+    switch(e.code) {
+      case 'Space': e.preventDefault(); flipCard(); break;
+      case 'ArrowRight': e.preventDefault(); nextCard(); break;
+      case 'ArrowLeft': e.preventDefault(); prevCard(); break;
+      case 'KeyG': e.preventDefault(); markKnew(); break;
+      case 'KeyB': e.preventDefault(); markDidntKnow(); break;
+    }
+  });
+
+  updateCard();
+  updateScore();
+})();
+</script>
+</body>
+</html>
